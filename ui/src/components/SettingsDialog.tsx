@@ -137,7 +137,7 @@ export default function SettingsDialog({ open: externalOpen, onClose }: Settings
           {/* Authtoken Section */}
           <SectionBoxMb3>
             <SectionTitleMb2>
-              ngrok Authtoken
+              Access token
             </SectionTitleMb2>
             <TextField
               autoFocus
@@ -184,13 +184,13 @@ export default function SettingsDialog({ open: externalOpen, onClose }: Settings
               mb: 1
               }}
             >
-              Connects the extension with your ngrok account
+              Connect your ngrok account with a token that has the tunnel:start scope.
             </Typography>
             <FlexRowGap05>
               <LinkButton
                 onClick={() => {
                   ddClient.host.openExternal(
-                    "https://dashboard.ngrok.com/get-started/your-authtoken"
+                    "https://ngrok.com/docs/iam/access-tokens#create-an-access-token"
                   );
                 }}
                 style={{ 
@@ -199,7 +199,7 @@ export default function SettingsDialog({ open: externalOpen, onClose }: Settings
                   gap: '4px'
                 }}
               >
-                View in dashboard
+                Create an access token
                 <IconFont16>
                   <OpenInNewIcon />
                 </IconFont16>
@@ -247,7 +247,7 @@ export default function SettingsDialog({ open: externalOpen, onClose }: Settings
                   gap: '4px'
                 }}
               >
-                View in dashboard
+                Create an access token
                 <IconFont16><OpenInNewIcon /></IconFont16>
               </LinkButton>
               <LinkButton
