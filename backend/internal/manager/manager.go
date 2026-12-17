@@ -15,7 +15,6 @@ import (
 type manager struct {
 	Store            store.Store
 	NgrokSDK         NgrokSDK
-	DockerClient     DockerClient
 	ProtocolDetector ProtocolDetector
 	Logger           *slog.Logger
 	ExtensionVersion string // Extension version for client info
@@ -43,11 +42,10 @@ type manager struct {
 }
 
 // NewManager creates a new manager instance
-func NewManager(store store.Store, ngrokSDK NgrokSDK, docker DockerClient, protocolDetector ProtocolDetector, logger *slog.Logger, extensionVersion string, convergeInterval time.Duration) Manager {
+func NewManager(store store.Store, ngrokSDK NgrokSDK, protocolDetector ProtocolDetector, logger *slog.Logger, extensionVersion string, convergeInterval time.Duration) Manager {
 	m := &manager{
 		Store:            store,
 		NgrokSDK:         ngrokSDK,
-		DockerClient:     docker,
 		ProtocolDetector: protocolDetector,
 		Logger:           logger,
 		ExtensionVersion: extensionVersion,

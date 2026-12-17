@@ -39,7 +39,6 @@ func TestGetEndpointByID_ReturnsSameRepresentationAsCreated(t *testing.T) {
 	})
 
 	// Mock Docker container as available
-	env.expectDockerContainer("test-container", true)
 
 	// Create an endpoint using POST
 	endpointRequest := handler.EndpointRequest{

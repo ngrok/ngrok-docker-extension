@@ -43,9 +43,6 @@ func TestPutAgent_OfflineState_MakesAllEndpointsOffline(t *testing.T) {
 	})
 
 	// Mock Docker containers as available
-	env.expectDockerContainer("container1", true)
-	env.expectDockerContainer("container2", true)
-	env.expectDockerContainer("container3", true)
 
 	// Step 2: Create multiple endpoints that are expected to be online
 	endpoint1Request := handler.EndpointRequest{

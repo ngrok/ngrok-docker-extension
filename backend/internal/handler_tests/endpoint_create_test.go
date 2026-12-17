@@ -35,7 +35,6 @@ func TestPostEndpoints_CreateNewEndpoint(t *testing.T) {
 	})
 
 	// Mock Docker to return container as available
-	env.expectDockerContainer("test-container-123", true)
 
 	// STEP 2: Create endpoint
 	endpointRequest := handler.EndpointRequest{

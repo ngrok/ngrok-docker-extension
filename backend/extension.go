@@ -10,7 +10,6 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/docker/docker/client"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 
@@ -102,12 +101,6 @@ func (ext *ngrokExtension) initStore() error {
 
 // initManager initializes the manager with store and Docker client
 func (ext *ngrokExtension) initManager() error {
-	// Create Docker client
-	dockerClient, err := client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
-	if err != nil {
-		return fmt.Errorf("failed to create Docker client: %w", err)
-	}
-
 	// Create ngrok SDK wrapper
 	ngrokSDK := &ngrokWrapper{}
 
@@ -122,7 +115,7 @@ func (ext *ngrokExtension) initManager() error {
 
 	// Create manager with extension version and 5 second converge interval
 	convergeInterval := 5 * time.Second
-	ext.manager = manager.NewManager(ext.store, ngrokSDK, &dockerWrapper{dockerClient}, protocolDetector, ext.logger, extensionVersion, convergeInterval)
+	ext.manager = manager.NewManager(ext.store, ngrokSDK, protocolDetector, ext.logger, extensionVersion, convergeInterval)
 
 	return nil
 }

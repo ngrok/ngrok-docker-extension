@@ -71,7 +71,6 @@ func TestPostEndpoints_UpstreamDefaultScheme(t *testing.T) {
 	})
 
 	// Mock Docker to return container as available
-	env.expectDockerContainer("test-container-123", true)
 
 	// Mock protocol detector to return no TLS (TCP and HTTP)
 	env.MockProtocolDetector.EXPECT().
@@ -173,7 +172,6 @@ func TestPostEndpoints_TLSDetection_HTTPSScheme(t *testing.T) {
 	})
 
 	// Mock Docker to return container as available
-	env.expectDockerContainer("test-container-123", true)
 
 	// Create endpoint request with HTTPS URL
 	endpointRequest := handler.EndpointRequest{
@@ -261,7 +259,6 @@ func TestPostEndpoints_TLSDetection_TLSScheme(t *testing.T) {
 	})
 
 	// Mock Docker to return container as available
-	env.expectDockerContainer("test-container-123", true)
 
 	// Create endpoint request with TLS URL
 	endpointRequest := handler.EndpointRequest{

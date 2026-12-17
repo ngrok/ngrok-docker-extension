@@ -42,7 +42,6 @@ func TestExtensionStartup_OnlineAgentAndEndpoint_ConvergesCorrectly(t *testing.T
 	assert.NoError(t, err, "Setting initial state should succeed")
 
 	// Mock Docker to return container as available
-	env.expectDockerContainer("startup-container", true)
 
 	// Setup protocol detector expectations
 	env.expectHTTPProtocolDetection()
@@ -91,8 +90,6 @@ func TestPutAgent_OnlineState_MakesEndpointsOnline(t *testing.T) {
 	})
 
 	// Mock Docker containers as available
-	env.expectDockerContainer("container1", true)
-	env.expectDockerContainer("container2", true)
 
 	// Create mock forwarders for initial endpoint creation
 	mockForwarder1 := env.createMockForwarder(ctrl, "https://app1.ngrok.io", "endpoint-id-1")
