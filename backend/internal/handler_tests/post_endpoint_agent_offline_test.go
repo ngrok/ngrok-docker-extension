@@ -20,7 +20,6 @@ func TestPostEndpoint_AgentOffline_BringsBothOnline(t *testing.T) {
 	env.setupStandardMockExpectations()
 
 	// Mock Docker to return container as available
-	env.expectDockerContainer("test-container", true)
 
 	// Create an agent with expectedState=offline (agent is offline initially)
 	env.putAgent(store.AgentConfig{

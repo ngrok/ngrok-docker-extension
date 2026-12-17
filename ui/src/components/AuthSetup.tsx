@@ -45,13 +45,13 @@ export default function AuthSetup() {
 
   const handleGetToken = () => {
     ddClient.host.openExternal(
-      "https://dashboard.ngrok.com/get-started/your-authtoken"
+      "https://ngrok.com/docs/iam/access-tokens#create-an-access-token"
     );
   };
 
   const handleSave = async () => {
     if (!localAuthToken.trim()) {
-      setValidationError("Please enter your authtoken");
+      setValidationError("Enter your access token.");
       return;
     }
 
@@ -67,8 +67,8 @@ export default function AuthSetup() {
       });
       // Success toast is handled by saveAgentSettings
     } catch (error) {
-      console.error('Failed to save authtoken:', error);
-      setValidationError("Failed to save authtoken. Please try again.");
+      console.error('Failed to save access token:', error);
+      setValidationError("Failed to save access token. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -96,7 +96,7 @@ export default function AuthSetup() {
             />
           </FlexRowMb2>
           <SecondaryText>
-            We just need your authtoken to get started.
+            Connect your account with an access token that has the tunnel:start scope.
           </SecondaryText>
         </Grid2>
 
@@ -108,7 +108,7 @@ export default function AuthSetup() {
               endIcon={<OpenInNewIcon />}
               onClick={handleGetToken}
             >
-              Get my authtoken on ngrok dashboard
+              Create an access token
             </Button>
 
             <FlexRowStart sx={{ gap: 1, width: '100%'}}>
@@ -116,7 +116,7 @@ export default function AuthSetup() {
                 sx={{ margin:0, flexDirection: 'row', height:42,}}
                 fullWidth
                 type={showPassword ? "text" : "password"}
-                placeholder="Paste your authtoken here"
+                placeholder="Paste your access token"
                 value={localAuthToken}
                 onChange={handleTokenChange}
                 onKeyPress={handleKeyPress}

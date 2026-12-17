@@ -5,7 +5,6 @@ package manager
 import (
 	"context"
 
-	"github.com/docker/docker/api/types"
 	"github.com/ngrok/ngrok-docker-extension/internal/detectproto"
 	"golang.ngrok.com/ngrok/v2"
 )
@@ -13,11 +12,6 @@ import (
 // NgrokSDK wraps ngrok SDK functionality
 type NgrokSDK interface {
 	NewAgent(agentOpts ...ngrok.AgentOption) (ngrok.Agent, error)
-}
-
-// DockerClient wraps Docker client functionality
-type DockerClient interface {
-	ContainerInspect(ctx context.Context, containerID string) (types.ContainerJSON, error)
 }
 
 // ProtocolDetector wraps protocol detection functionality

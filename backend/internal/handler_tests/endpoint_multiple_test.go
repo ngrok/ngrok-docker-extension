@@ -48,7 +48,6 @@ func TestPostEndpoints_MultipleEndpointsForSameContainer(t *testing.T) {
 	})
 
 	// Set up Docker container mock
-	env.expectDockerContainer("container123", true)
 
 	// Step 2: POST /endpoints for container123:8080
 	endpoint1Req := handler.EndpointRequest{

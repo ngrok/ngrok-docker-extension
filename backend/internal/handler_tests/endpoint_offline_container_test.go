@@ -1,12 +1,10 @@
 package handler_tests
 
 import (
-	"errors"
 	"testing"
 
 	"github.com/ngrok/ngrok-docker-extension/internal/manager"
 
-	"github.com/docker/docker/api/types"
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/mock/gomock"
 
@@ -42,12 +40,6 @@ func TestPostEndpoints_OfflineContainer(t *testing.T) {
 		AuthToken:     "ngrok_test_token",
 		ExpectedState: "online",
 	})
-
-	// Mock Docker to return container as NOT running (offline)
-	env.MockDocker.EXPECT().
-		ContainerInspect(gomock.Any(), "offline-container").
-		Return(types.ContainerJSON{}, errors.New("container not found")).
-		AnyTimes()
 
 	// Create endpoint for offline container
 	endpointRequest := handler.EndpointRequest{

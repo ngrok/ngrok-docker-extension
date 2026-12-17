@@ -12,7 +12,6 @@ import (
 	"os"
 	"testing"
 
-	"github.com/docker/docker/api/types"
 	"github.com/labstack/echo/v4"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -32,7 +31,6 @@ type TestEnv struct {
 	Store                store.Store
 	Manager              manager.Manager
 	MockNgrok            *mocks.MockNgrokSDK
-	MockDocker           *mocks.MockDockerClient
 	MockProtocolDetector *mocks.MockProtocolDetector
 	MockAgent            *mocks.MockAgent
 }
@@ -47,14 +45,13 @@ func setupTestEnvironment(t *testing.T, ctrl *gomock.Controller) *TestEnv {
 
 	// Create real components with mocked dependencies
 	mockNgrok := mocks.NewMockNgrokSDK(ctrl)
-	mockDocker := mocks.NewMockDockerClient(ctrl)
 	mockProtocolDetector := mocks.NewMockProtocolDetector(ctrl)
 	mockAgent := mocks.NewMockAgent(ctrl)
 	slogger := slog.New(slog.NewTextHandler(os.Stdout, nil))
 
 	// Construct manager using constructor (now uses slog.Logger)
 	// Use 0 interval to disable converge loop in tests
-	mgr := manager.NewManager(memoryStore, mockNgrok, mockDocker, mockProtocolDetector, slogger, "test-extension-version", 0)
+	mgr := manager.NewManager(memoryStore, mockNgrok, mockProtocolDetector, slogger, "test-extension-version", 0)
 
 	// Create handler using New (will register routes automatically)
 	_ = handler.New(e, mgr, memoryStore, slogger)
@@ -65,7 +62,6 @@ func setupTestEnvironment(t *testing.T, ctrl *gomock.Controller) *TestEnv {
 		Store:                memoryStore,
 		Manager:              mgr,
 		MockNgrok:            mockNgrok,
-		MockDocker:           mockDocker,
 		MockProtocolDetector: mockProtocolDetector,
 		MockAgent:            mockAgent,
 	}
@@ -128,20 +124,6 @@ func (env *TestEnv) apiRequest(req *APIRequest) *httptest.ResponseRecorder {
 	}
 
 	return rec
-}
-
-// expectDockerContainer sets up mock expectations for Docker container inspection
-func (env *TestEnv) expectDockerContainer(name string, running bool) {
-	env.MockDocker.EXPECT().
-		ContainerInspect(gomock.Any(), name).
-		Return(types.ContainerJSON{
-			ContainerJSONBase: &types.ContainerJSONBase{
-				State: &types.ContainerState{
-					Running: running,
-				},
-			},
-		}, nil).
-		AnyTimes()
 }
 
 // expectState loads the current state from Store and asserts it matches the expected state

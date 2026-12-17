@@ -20,7 +20,6 @@ func TestDeleteEndpoint_Success(t *testing.T) {
 	env.setupStandardMockExpectations()
 
 	// Mock Docker to return container as available
-	env.expectDockerContainer("test-container", true)
 
 	// Create an agent first
 	env.putAgent(store.AgentConfig{

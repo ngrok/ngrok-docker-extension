@@ -50,7 +50,6 @@ func TestPutEndpointByID_UpdateOnlineConfigCallsCloseAndForward(t *testing.T) {
 	})
 
 	// Mock Docker container as available
-	env.expectDockerContainer("test-container", true)
 
 	// First create an online endpoint using POST
 	createRequest := handler.EndpointRequest{

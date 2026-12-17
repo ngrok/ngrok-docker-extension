@@ -12,7 +12,7 @@ Looking for a CLI-first workflow? See the [Docker image](#docker-image).
 
 After installing the extension:
 
-1. When prompted, add your ngrok authtoken. Don’t have one? [Sign up for a free ngrok account](https://dashboard.ngrok.com/signup) to get it.
+1. When prompted, paste an [ngrok access token](https://ngrok.com/docs/iam/access-tokens#create-an-access-token) with the `tunnel:start` scope.
 2. Click the `+` next to a container to start an endpoint.
 3. Optionally set a custom URL and apply a [traffic policy](https://ngrok.com/docs/traffic-policy/).
 4. Share the public URL with anyone who needs access.

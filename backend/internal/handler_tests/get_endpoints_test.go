@@ -38,8 +38,6 @@ func TestGetEndpoints_ReturnsIdenticalRepresentations(t *testing.T) {
 	})
 
 	// Mock Docker containers as available
-	env.expectDockerContainer("container1", true)
-	env.expectDockerContainer("container2", true)
 
 	// Create first endpoint
 	endpoint1Request := handler.EndpointRequest{

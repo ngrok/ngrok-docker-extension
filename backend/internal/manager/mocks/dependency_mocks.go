@@ -13,7 +13,6 @@ import (
 	context "context"
 	reflect "reflect"
 
-	types "github.com/docker/docker/api/types"
 	detectproto "github.com/ngrok/ngrok-docker-extension/internal/detectproto"
 	gomock "go.uber.org/mock/gomock"
 	ngrok "golang.ngrok.com/ngrok/v2"
@@ -60,45 +59,6 @@ func (m *MockNgrokSDK) NewAgent(agentOpts ...ngrok.AgentOption) (ngrok.Agent, er
 func (mr *MockNgrokSDKMockRecorder) NewAgent(agentOpts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewAgent", reflect.TypeOf((*MockNgrokSDK)(nil).NewAgent), agentOpts...)
-}
-
-// MockDockerClient is a mock of DockerClient interface.
-type MockDockerClient struct {
-	ctrl     *gomock.Controller
-	recorder *MockDockerClientMockRecorder
-	isgomock struct{}
-}
-
-// MockDockerClientMockRecorder is the mock recorder for MockDockerClient.
-type MockDockerClientMockRecorder struct {
-	mock *MockDockerClient
-}
-
-// NewMockDockerClient creates a new mock instance.
-func NewMockDockerClient(ctrl *gomock.Controller) *MockDockerClient {
-	mock := &MockDockerClient{ctrl: ctrl}
-	mock.recorder = &MockDockerClientMockRecorder{mock}
-	return mock
-}
-
-// EXPECT returns an object that allows the caller to indicate expected use.
-func (m *MockDockerClient) EXPECT() *MockDockerClientMockRecorder {
-	return m.recorder
-}
-
-// ContainerInspect mocks base method.
-func (m *MockDockerClient) ContainerInspect(ctx context.Context, containerID string) (types.ContainerJSON, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ContainerInspect", ctx, containerID)
-	ret0, _ := ret[0].(types.ContainerJSON)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// ContainerInspect indicates an expected call of ContainerInspect.
-func (mr *MockDockerClientMockRecorder) ContainerInspect(ctx, containerID any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ContainerInspect", reflect.TypeOf((*MockDockerClient)(nil).ContainerInspect), ctx, containerID)
 }
 
 // MockProtocolDetector is a mock of ProtocolDetector interface.

@@ -55,7 +55,6 @@ func TestPutEndpointByID_UpdateOfflineToOnlineCallsForward(t *testing.T) {
 	env.Store.Save(initialState)
 
 	// Mock Docker container as available
-	env.expectDockerContainer("test-container", true)
 
 	// Update the endpoint to go online
 	updateRequest := handler.EndpointRequest{

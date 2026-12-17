@@ -48,7 +48,6 @@ func TestPostEndpoints_AgentForwardSuccess(t *testing.T) {
 	})
 
 	// Mock Docker to return container as available
-	env.expectDockerContainer("test-container-123", true)
 
 	// Create endpoint request
 	endpointRequest := handler.EndpointRequest{
